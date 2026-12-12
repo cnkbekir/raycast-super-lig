@@ -4,6 +4,7 @@ import {
   ANY_CLUB,
   formatRoundDates,
   getCurrentRound,
+  getCurrentRoundExpiry,
   getLastMatches,
   getNextMatch,
   getPointsProgress,
@@ -75,6 +76,11 @@ describe("getCurrentRound", () => {
 
   it("moves on to the next round once the last one is a day old", () => {
     assert.equal(getCurrentRound(rounds, new Date("2026-12-09T12:00Z")), rounds[1]);
+  });
+
+  it("says when the round just played gives way to the next", () => {
+    assert.equal(getCurrentRoundExpiry(rounds, new Date("2026-12-06T22:00Z"))?.toISOString(), "2026-12-07T10:00:00.000Z");
+    assert.equal(getCurrentRoundExpiry(rounds, new Date("2026-12-09T12:00Z")), undefined);
   });
 
   it("falls back on the last round between seasons", () => {
