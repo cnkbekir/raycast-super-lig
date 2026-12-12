@@ -30,9 +30,7 @@ const markdown = (match: Match) => {
     ? `# ${match.home.club.name} ${match.home.score}–${match.away.score} ${match.away.club.name}`
     : `# ${match.home.club.name} vs ${match.away.club.name}`;
 
-  const logos = `<img src="${match.home.club.logo}" width="64" height="64" />  <img src="${match.away.club.logo}" width="64" height="64" />`;
-
-  return [header, logos, hasStarted(match) ? eventsTable(match) : undefined].filter(Boolean).join("\n\n");
+  return [header, hasStarted(match) ? eventsTable(match) : undefined].filter(Boolean).join("\n\n");
 };
 
 const statusText = (match: Match) =>
@@ -73,10 +71,18 @@ export function MatchDetail({ match: initial }: { match: Match }) {
           )}
           {(match.home.form || match.away.form) && <Detail.Metadata.Separator />}
           {match.home.form && (
-            <Detail.Metadata.Label title={`${match.home.club.shortName} form`} text={match.home.form} />
+            <Detail.Metadata.Label
+              title={`${match.home.club.shortName} form`}
+              text={match.home.form}
+              icon={match.home.club.logo}
+            />
           )}
           {match.away.form && (
-            <Detail.Metadata.Label title={`${match.away.club.shortName} form`} text={match.away.form} />
+            <Detail.Metadata.Label
+              title={`${match.away.club.shortName} form`}
+              text={match.away.form}
+              icon={match.away.club.logo}
+            />
           )}
           <Detail.Metadata.Separator />
           <Detail.Metadata.Link title="ESPN" text="Match page" target={match.url} />
