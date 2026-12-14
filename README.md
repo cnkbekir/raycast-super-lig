@@ -2,6 +2,8 @@
 
 Follow the Turkish Süper Lig without leaving Raycast: the league table, fixtures and results with live scores, every club's squad, and root-search widgets for your club's next match, the current round and the title race.
 
+<a title="Install super-lig Raycast Extension" href="https://www.raycast.com/cnkbekir/super-lig"><img src="https://www.raycast.com/cnkbekir/super-lig/install_button@2x.png?v=1.1" height="64" alt="Install Süper Lig Raycast Extension" style="height: 64px;"></a>
+
 ![League Table, Matchday and My Club widgets in root search](media/widgets-my-club.png)
 
 ![Fixtures & Results filtered to one club, opening at the current round](media/fixtures.png)
